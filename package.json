@@ -1,0 +1,21 @@
+{
+  "name": "deckmate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convert Elgato Stream Deck plugins into VSD Inside Stream Dock M18 plugins.",
+  "type": "module",
+  "bin": {
+    "deckmate": "./bin/deckmate.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "convert": "node ./bin/deckmate.js convert"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "sharp": "^0.35.6"
+  }
+}
