@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.Example.Counter",
+  "Name": "Counter",
+  "Version": "1.2.3",
+  "Author": "Example",
+  "Description": "Counts key presses and demonstrates an encoder action.",
+  "Icon": "imgs/plugin",
+  "Category": "Counter",
+  "CategoryIcon": "imgs/category",
+  "URL": "https://example.com/counter",
+  "CodePath": "bin/plugin.js",
+  "CodePathWin": "bin/plugin.exe",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.5"
+  },
+  "Nodejs": {
+    "Version": "24",
+    "Debug": "--inspect=127.0.0.1:9233"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.15"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "ApplicationsToMonitor": {
+    "mac": ["com.example.demo"],
+    "windows": ["demo.exe"]
+  },
+  "Profiles": [
+    {
+      "Name": "profiles/default",
+      "DeviceType": 0,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.Example.Counter.Increment",
+      "Name": "Increment",
+      "Icon": "imgs/action",
+      "Tooltip": "Add one",
+      "PropertyInspectorPath": "ui/pi.html",
+      "Controllers": ["Keypad", "Encoder", "Information"],
+      "Encoder": {
+        "layout": "$B1",
+        "background": "imgs/action",
+        "TriggerDescription": {
+          "Push": "Reset",
+          "Rotate": "Change count",
+          "Touch": "Tap",
+          "LongTouch": "Hold"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/action",
+          "TitleAlignment": "middle",
+          "FontSize": 12
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": true
+    },
+    {
+      "UUID": "com.Example.Counter.Dial",
+      "Name": "Dial only",
+      "Icon": "imgs/dial",
+      "Tooltip": "Encoder-only sample",
+      "Controllers": ["Encoder"],
+      "States": [
+        {
+          "Image": "imgs/dial"
+        }
+      ]
+    }
+  ]
+}
