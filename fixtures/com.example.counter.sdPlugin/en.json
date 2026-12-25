@@ -1,0 +1,8 @@
+{
+  "Name": "Counter",
+  "Description": "Counts key presses.",
+  "com.Example.Counter.Increment": {
+    "Name": "Increment",
+    "Tooltip": "Add one"
+  }
+}
